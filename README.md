@@ -37,3 +37,18 @@
  
 
 
+
+## WMK — Integração Arena / Node.js
+
+Contribuição de Walney Moreira Klein ao transporte UCI; motor original de Code Monkey King.
+
+Requisitos: Node.js 18 ou superior (preferencialmente uma versão LTS suportada). Não é necessário npm install.
+
+1. Execute `INICIAR-UCI.bat` e digite `uci`, `isready`, `position startpos`, `go depth 4` e, após bestmove, `quit`.
+2. Execute `TESTAR-UCI.bat` para verificar handshake, movimento legal e interrupção de busca.
+3. No PowerShell, execute `(Get-Command node.exe).Source` para descobrir o executável.
+4. No Arena, em Engine Management > Details, informe esse executável em Command Line e o caminho absoluto de uci.js entre aspas em Command Line Parameters. Selecione UCI e clique Apply.
+
+O transporte usa worker_threads para manter a entrada responsiva durante buscas. Suporta stop, go infinite, depth, movetime e relógios em ordem variável. A parada retorna o melhor movimento legal recebido até então (ou um movimento legal inicial). Cada busca cria um worker novo; não preserva a tabela hash entre buscas. Não suporta MultiPV, ponder, searchmoves ou nodes nesta revisão. O núcleo original permanece intacto.
+
+Testes no Arena/Windows ainda precisam ser executados. Esta contribuição não altera nem presume a licença do motor original.
